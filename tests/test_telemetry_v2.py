@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import pathlib
-p=pathlib.Path(__file__).with_name("telemetry-v2.py").read_text()
-c=pathlib.Path(__file__).with_name("compare-telemetry-v2.py").read_text()
+p=(pathlib.Path(__file__).resolve().parents[1] / "telemetry" / "telemetry-v2.py").read_text()
+c=(pathlib.Path(__file__).resolve().parents[1] / "telemetry" / "compare-telemetry-v2.py").read_text()
 assert "hashburst-mining-telemetry-v2" in p
 assert "/sys/fs/cgroup" in p and "usage_usec" in p
 assert "systemd-cgroup-v2-interval" in p

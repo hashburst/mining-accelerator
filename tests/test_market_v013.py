@@ -45,7 +45,7 @@ class V013(unittest.TestCase):
  def test_stale_market_holds(self):
   self.ingest(worker(2000),2000);r=a.recommend(self.db,self.p,market(1),2000);self.assertEqual(r['decisions'][0]['action'],'hold')
  def test_status_read_only_legacy_history(self):
-  self.ingest(worker(2000),2000);self.db.commit();r=a.status_report(self.path,self.p,market(),2000);self.assertTrue(r['read_only']);self.assertEqual(r['version'],'0.1.3')
+  self.ingest(worker(2000),2000);self.db.commit();r=a.status_report(self.path,self.p,market(),2000);self.assertTrue(r['read_only']);self.assertEqual(r['version'],'0.1.4')
 class MigrationPolicy(unittest.TestCase):
  def test_migration_removes_only_volatile_economics(self):
   old=a.read_json(ROOT/'legacy-policy-v0.1.2.example.json');new,report=a.migrate_policy_v012(old)
