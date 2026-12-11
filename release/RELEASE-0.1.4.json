@@ -1,0 +1,16 @@
+{
+  "schema": "hashburst-mining-accelerator-release-candidate-v1",
+  "component": "HashBurst Mining Accelerator",
+  "version": "0.1.4",
+  "status": "candidate",
+  "base_commit": "f7ccc72bf0d20c11d827131fcf7e7144af45ef25",
+  "historical_0_1_3_source_commit": "fdfab9d0a74e5e3324cc9f8411fcb64dab0dfcf1",
+  "version_decision": "VERSION_BUMP_REQUIRED",
+  "version_reason": "POST_0.1.3_RUNTIME_TELEMETRY_CODE_PRESENT",
+  "mode": "shadow",
+  "read_only": true,
+  "apply_supported": false,
+  "production_apply": false,
+  "release_authorized": false,
+  "release_promoted": false
+}

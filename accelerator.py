@@ -17,7 +17,7 @@ import time
 import urllib.request
 import urllib.parse
 
-VERSION = '0.1.3'
+VERSION = '0.1.4'
 MAX_BYTES = 16 * 1024 * 1024
 
 def canonical(v):

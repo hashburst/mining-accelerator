@@ -1,0 +1,54 @@
+name: AI1 CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static compile
+        run: |
+          set -euo pipefail
+          python -m py_compile accelerator.py telemetry/telemetry-v2.py telemetry/compare-telemetry-v2.py tests/test_market_v013.py tests/test_telemetry_v2.py
+      - name: Unit and telemetry tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee /tmp/ai1-tests.log
+          grep -F 'HASHBURST_MINING_TELEMETRY_V2_TESTS_OK' /tmp/ai1-tests.log
+      - name: Release identity and safety boundary
+        run: |
+          set -euo pipefail
+          grep -Fq "VERSION = '0.1.4'" accelerator.py
+          grep -Fq "'mode': 'shadow'" accelerator.py
+          grep -Fq "'apply_supported': False" accelerator.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("release/RELEASE-0.1.4.json").read_text())
+          assert p["version"]=="0.1.4"
+          assert p["status"]=="candidate"
+          assert p["mode"]=="shadow"
+          assert p["read_only"] is True
+          assert p["apply_supported"] is False
+          assert p["production_apply"] is False
+          assert p["release_authorized"] is False
+          assert p["release_promoted"] is False
+          PY
+      - name: Deterministic package reproducibility
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/build-a /tmp/build-b
+          python scripts/build-release.py /tmp/build-a >/tmp/build-a.json
+          python scripts/build-release.py /tmp/build-b >/tmp/build-b.json
+          A="$(sha256sum /tmp/build-a/HashBurst-Mining-Accelerator-0.1.4.tar.gz | awk '{print $1}')"
+          B="$(sha256sum /tmp/build-b/HashBurst-Mining-Accelerator-0.1.4.tar.gz | awk '{print $1}')"
+          test "$A" = "$B"
+          echo "DETERMINISTIC_PACKAGE_SHA256=$A"

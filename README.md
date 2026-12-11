@@ -4,7 +4,7 @@ Canonical repository for HashBurst AI1 mining optimization.
 
 ## Status
 
-The current integration target is **0.1.3**. Production application remains disabled while the release-candidate line is under validation.
+The current release candidate is **0.1.4**. Production application remains disabled; AI1 remains read-only/shadow and `apply_supported=false`.
 
 ## Responsibility
 
@@ -30,6 +30,6 @@ The release-candidate safety requirements include:
 
 ## Compatibility
 
-The current integration target is Mining Accelerator 0.1.3. Compatibility with the HashBurst Node control contract is verified through contract tests covering the exchanged schemas and their required behavior.
+The current integration target is Mining Accelerator 0.1.4. Compatibility with the HashBurst Node control contract is verified through contract tests covering the exchanged schemas and their required behavior.
 
 AI2 handles solo-mining search-space segmentation as a separate subsystem. Its responsibilities and execution path remain independent from AI1.
