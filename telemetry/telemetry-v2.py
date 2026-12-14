@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """HashBurst Mining Telemetry v2 - read-only, portable schema with Linux/cgroup-v2 adapter."""
 import json,os,platform,re,subprocess,time
+from native_miner import collect
 def out(a):
  return subprocess.run(a,text=True,capture_output=True,timeout=5).stdout.strip()
 def unit_pid(u):
@@ -56,6 +57,11 @@ hvm="hashburst-hvm-testnet.service";tep="hashburst-tep.service";mp=miner_pid()
 hs=role(hvm,unit_state(hvm));ts=role(tep,unit_state(tep))
 hs["cpu"]=interval_cpu(hs["main_pid"]);ts["cpu"]=interval_cpu(ts["main_pid"])
 m={"process":"cpuminer","pid":mp,"cpu":interval_cpu(mp),"shares":parse_shares()}
+if os.environ.get("HB_NATIVE_MINER_PORT"):
+ try:
+  m["native"]=collect(int(os.environ["HB_NATIVE_MINER_PORT"]),os.environ.get("HB_NATIVE_MINER_TOKEN",""))
+ except (OSError,ValueError,TypeError,AttributeError):
+  m["native"]={"quality":"unavailable","activation_authorized":False}
 doc={"schema":"hashburst-mining-telemetry-v2","ts":time.time(),"node":out(["hostname"]),
  "platform":{"os":platform.system().lower(),"release":platform.release(),"arch":platform.machine(),
              "adapter":"linux-cgroup-v2","supported_node_classes":["vps","raspberry","desktop-linux","rig","hpc"]},
