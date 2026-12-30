@@ -1,0 +1,26 @@
+[Unit]
+Description=HashBurst AI1 local recommendation cycle
+ConditionPathIsDirectory=/var/lib/hashburst-ai1/input
+
+[Service]
+Type=oneshot
+User=hashburst-ai1
+Group=hashburst-ai1
+UMask=0077
+RuntimeDirectory=hashburst-ai1
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/python3 -I -B /opt/hashburst-ai1/operations.py --inputs /var/lib/hashburst-ai1/input --output /run/hashburst-ai1
+TimeoutStartSec=45
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
