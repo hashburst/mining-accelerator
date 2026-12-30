@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh HashBurst AI1 decisions from local telemetry
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=45s
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target

@@ -4,13 +4,11 @@ Canonical repository for HashBurst AI1 mining optimization.
 
 ## Status
 
-The current release candidate is **0.1.4**. Production application remains disabled; AI1 remains read-only/shadow and `apply_supported=false`.
+The published **0.1.4** engine evaluates telemetry and emits shadow recommendations with `apply_supported=false`. The [operations guide](docs/OPERATIONS.md) covers the separate recurring evaluation service on this branch. Host installation and changes to worker configurations require separate authorization.
 
 ## Responsibility
 
-AI1 analyzes mining telemetry and operating history to produce signed optimization proposals.
-
-The processing sequence is:
+AI1 analyzes mining telemetry and operating history. HashBurst Node checks the result and signs the proposal.
 
 `OBSERVE -> PREDICT -> DECIDE -> SIGNED PROPOSAL`
 
