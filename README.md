@@ -1,5 +1,12 @@
 # HashBurst Mining Accelerator
 
+## Release references
+
+[AI1 v0.1.4](https://github.com/hashburst/mining-accelerator/releases/tag/v0.1.4) · [Node Installer v2.2.3](https://github.com/hashburst/node-installer/releases/tag/v2.2.3) · [Installation and verification](https://github.com/hashburst/node-installer/blob/v2.2.3/docs/operations/INSTALLER-v2.2.3-PRODUCTIVE.md)
+
+The published AI1 engine reports shadow recommendations. It does not apply worker changes automatically. Installer v2.2.3 starts the HVM observer and Web3 after explicit activation. Mining stays off. Earlier v2.2.2 instructions apply only to isolated field tests.
+
+
 Canonical repository for HashBurst AI1 mining optimization.
 
 ## Status
